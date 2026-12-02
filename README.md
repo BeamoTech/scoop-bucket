@@ -16,15 +16,6 @@ Maintainers: after updating the manifest, run the manual
 [Claudex Scoop verification](.github/workflows/verify-claudex.yml) on `main`.
 Set `previous_version` to test the upgrade from the prior release on Windows.
 
-## Beamo Flasher CLI
-
-Install [Beamo Flasher](https://beamo.tech/flasher-download) on Windows with:
-
-```powershell
-scoop bucket add beamoint https://github.com/BeamoINT/scoop-bucket
-scoop install beamoint/beamo-flasher
-bflash --help
-```
 
 ## Retired BrowserSSH agent CLI
 
