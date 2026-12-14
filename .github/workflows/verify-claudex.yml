@@ -38,7 +38,7 @@ jobs:
           $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
           if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) { throw 'Scoop installation failed' }
 
-          scoop bucket add beamoint https://github.com/BeamoINT/scoop-bucket
+          scoop bucket add beamotech https://github.com/BeamoTech/scoop-bucket
           if ($LASTEXITCODE -ne 0) { throw 'Failed to add the published bucket' }
           if ($env:PREVIOUS_VERSION) {
             $priorText = $null
@@ -50,16 +50,16 @@ jobs:
               }
             }
             if (-not $priorText) { throw "No manifest found for $env:PREVIOUS_VERSION" }
-            $bucketManifest = Join-Path $env:USERPROFILE 'scoop\buckets\beamoint\bucket\claudex.json'
+            $bucketManifest = Join-Path $env:USERPROFILE 'scoop\buckets\beamotech\bucket\claudex.json'
             [IO.File]::WriteAllText($bucketManifest, $priorText, [Text.UTF8Encoding]::new($false))
-            scoop install beamoint/claudex
+            scoop install beamotech/claudex
             if ($LASTEXITCODE -ne 0) { throw 'Failed to install the prior Claudex version' }
             if ((& claudex --package-version).Trim() -ne $env:PREVIOUS_VERSION) { throw 'Prior install version mismatch' }
             Copy-Item -LiteralPath bucket/claudex.json -Destination $bucketManifest -Force
             scoop update claudex
             if ($LASTEXITCODE -ne 0) { throw 'Failed to upgrade Claudex' }
           } else {
-            scoop install beamoint/claudex
+            scoop install beamotech/claudex
             if ($LASTEXITCODE -ne 0) { throw 'Failed to install Claudex' }
           }
           if ((& claudex --package-version).Trim() -ne [string] $manifest.version) { throw 'Installed version does not match the manifest' }

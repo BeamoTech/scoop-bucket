@@ -1,10 +1,10 @@
-# BeamoINT Scoop bucket
+# BeamoTech Scoop bucket
 
 Install [Claudex](https://github.com/BeamoTech/Claudex) on Windows with:
 
 ```powershell
-scoop bucket add beamoint https://github.com/BeamoINT/scoop-bucket
-scoop install beamoint/claudex
+scoop bucket add beamotech https://github.com/BeamoTech/scoop-bucket
+scoop install beamotech/claudex
 claudex --login
 ```
 
