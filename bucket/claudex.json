@@ -1,15 +1,15 @@
 {
-    "version": "1.7.3",
+    "version": "1.7.4",
     "description": "Run Claude and GPT models through Claude Code with isolated provider routing",
     "homepage": "https://github.com/BeamoTech/Claudex",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BeamoTech/Claudex/releases/download/v1.7.3/claudex-1.7.3-windows.zip",
-            "hash": "60dcf7808b360e1e69da5d2d9c90509d3ac425e834ee6f7011f37d10f7a304ea"
+            "url": "https://github.com/BeamoTech/Claudex/releases/download/v1.7.4/claudex-1.7.4-windows.zip",
+            "hash": "f5428d7e48bb41b576bc7567805b91a05c53b334a37b9287001670b78e13f4fd"
         }
     },
-    "extract_dir": "claudex-1.7.3",
+    "extract_dir": "claudex-1.7.4",
     "depends": [
         "nodejs",
         "jq"
